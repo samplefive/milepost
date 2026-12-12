@@ -2,7 +2,7 @@
 /**
  * Location storage. One location per post.
  *
- * @package Nearby_Posts
+ * @package Milepost
  */
 
 defined( 'ABSPATH' ) || exit;

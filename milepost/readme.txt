@@ -1,10 +1,10 @@
-=== Nearby Posts ===
+=== Milepost - Location-Based Post Search ===
 Contributors: samplefive
 Tags: map, geolocation, location, nearby, store locator
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -33,7 +33,7 @@ Give your posts a place, then let visitors search for what is nearby. It uses Op
 * Search: the "Nearby search" block, or the `[wpgc_search]` shortcode.
 * A post's own map appears under the post. To choose the spot, use `[wpgc_map]`. Add `details="no"` to leave out the address and coordinates.
 
-Choose the post types, default radius, radius choices, miles or kilometres, layout and map service under Settings > Nearby Posts.
+Choose the post types, default radius, radius choices, miles or kilometres, layout and map service under Settings > Milepost.
 
 == External services ==
 
@@ -62,7 +62,7 @@ The visitor's browser loads Google's Maps JavaScript API when a map is shown, se
 == Installation ==
 
 1. Upload the plugin and activate it.
-2. Look over Settings > Nearby Posts.
+2. Look over Settings > Milepost.
 3. Edit a post, add its location in the Location box and save.
 4. Add the "Nearby search" block to a page.
 
@@ -94,6 +94,9 @@ The bundled libraries are minified. Their sources:
 * [Leaflet.markercluster 2.0.0](https://github.com/Leaflet/Leaflet.markercluster), MIT licence.
 
 == Changelog ==
+
+= 0.5.1 =
+* Renamed to Milepost - Location-Based Post Search.
 
 = 0.5.0 =
 * First version prepared for public release.

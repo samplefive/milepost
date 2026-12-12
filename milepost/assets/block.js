@@ -3,10 +3,10 @@
 
 	var el = element.createElement;
 
-	blocks.registerBlockType( 'nearby-posts/search', {
+	blocks.registerBlockType( 'milepost/search', {
 		apiVersion: 3,
-		title: i18n.__( 'Nearby search', 'nearby-posts' ),
-		description: i18n.__( 'Let visitors find posts near them.', 'nearby-posts' ),
+		title: i18n.__( 'Nearby search', 'milepost' ),
+		description: i18n.__( 'Let visitors find posts near them.', 'milepost' ),
 		category: 'widgets',
 		icon: 'location-alt',
 		supports: { align: [ 'wide', 'full' ] },
@@ -16,8 +16,8 @@
 				blockEditor.useBlockProps(),
 				el( components.Placeholder, {
 					icon: 'location-alt',
-					label: i18n.__( 'Nearby search', 'nearby-posts' ),
-					instructions: i18n.__( 'Visitors see the search form here, and the results map after searching.', 'nearby-posts' )
+					label: i18n.__( 'Nearby search', 'milepost' ),
+					instructions: i18n.__( 'Visitors see the search form here, and the results map after searching.', 'milepost' )
 				} )
 			);
 		},

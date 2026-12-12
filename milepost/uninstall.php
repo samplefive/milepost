@@ -2,7 +2,7 @@
 /**
  * Uninstall. Data is kept unless the site owner opted to delete it.
  *
- * @package Nearby_Posts
+ * @package Milepost
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;

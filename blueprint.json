@@ -3,7 +3,7 @@
   "steps": [
     {
       "step": "activatePlugin",
-      "pluginPath": "nearby-posts/nearby-posts.php"
+      "pluginPath": "milepost/milepost.php"
     }
   ]
 }

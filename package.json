@@ -1,8 +1,8 @@
 {
-  "name": "nearby-posts-dev",
+  "name": "milepost-dev",
   "private": true,
   "scripts": {
-    "start": "wp-playground-cli server --mount=./nearby-posts:/wordpress/wp-content/plugins/nearby-posts --blueprint=./blueprint.json"
+    "start": "wp-playground-cli server --mount=./milepost:/wordpress/wp-content/plugins/milepost --blueprint=./blueprint.json"
   },
   "devDependencies": {
     "@wp-playground/cli": "3.1.68",

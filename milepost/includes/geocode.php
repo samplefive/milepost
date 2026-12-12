@@ -5,7 +5,7 @@
  * Follows https://operations.osmfoundation.org/policies/nominatim/ for the
  * public server: identified requests, cached results, one request per second.
  *
- * @package Nearby_Posts
+ * @package Milepost
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -70,7 +70,7 @@ function wpgc_check_lookup_limit() {
 	 * is behind a proxy that makes every visitor look the same.
 	 */
 	if ( $used >= (int) apply_filters( 'wpgc_lookup_limit', 20 ) ) {
-		return new WP_Error( 'wpgc_busy', __( 'Too many searches. Try again in a minute.', 'nearby-posts' ) );
+		return new WP_Error( 'wpgc_busy', __( 'Too many searches. Try again in a minute.', 'milepost' ) );
 	}
 
 	set_transient( $key, $used + 1, MINUTE_IN_SECONDS );
@@ -89,10 +89,10 @@ function wpgc_geocode( $query, $limited = false ) {
 	$query = trim( sanitize_text_field( $query ) );
 
 	if ( '' === $query ) {
-		return new WP_Error( 'wpgc_empty', __( 'Enter an address.', 'nearby-posts' ) );
+		return new WP_Error( 'wpgc_empty', __( 'Enter an address.', 'milepost' ) );
 	}
 
-	$not_found = new WP_Error( 'wpgc_not_found', __( 'Address not found.', 'nearby-posts' ) );
+	$not_found = new WP_Error( 'wpgc_not_found', __( 'Address not found.', 'milepost' ) );
 	$settings  = wpgc_get_settings();
 	$cache_key = 'wpgc_geo_' . md5( $settings['nominatim_url'] . '|' . strtolower( $query ) );
 	$cached    = get_transient( $cache_key );
@@ -109,7 +109,7 @@ function wpgc_geocode( $query, $limited = false ) {
 	}
 
 	if ( ! wpgc_wait_for_lookup_slot() ) {
-		return new WP_Error( 'wpgc_busy', __( 'Address lookup is busy. Try again in a few seconds.', 'nearby-posts' ) );
+		return new WP_Error( 'wpgc_busy', __( 'Address lookup is busy. Try again in a few seconds.', 'milepost' ) );
 	}
 
 	$response = wp_remote_get(
@@ -135,7 +135,7 @@ function wpgc_geocode( $query, $limited = false ) {
 
 	if ( ! is_array( $body ) ) {
 		// Not cached, so the next attempt asks again.
-		return new WP_Error( 'wpgc_unavailable', __( 'The address lookup service did not answer. Try again, or enter GPS coordinates.', 'nearby-posts' ) );
+		return new WP_Error( 'wpgc_unavailable', __( 'The address lookup service did not answer. Try again, or enter GPS coordinates.', 'milepost' ) );
 	}
 
 	if ( ! isset( $body[0]['lat'], $body[0]['lon'] ) ) {
@@ -188,7 +188,7 @@ function wpgc_geocode_google( $query ) {
 	$query = trim( sanitize_text_field( $query ) );
 
 	if ( '' === $query ) {
-		return new WP_Error( 'wpgc_empty', __( 'Enter an address.', 'nearby-posts' ) );
+		return new WP_Error( 'wpgc_empty', __( 'Enter an address.', 'milepost' ) );
 	}
 
 	$cache_key = 'wpgc_ggl_' . md5( strtolower( $query ) );
@@ -218,11 +218,11 @@ function wpgc_geocode_google( $query ) {
 	$status = isset( $body['status'] ) ? $body['status'] : '';
 
 	if ( 'ZERO_RESULTS' === $status ) {
-		return new WP_Error( 'wpgc_not_found', __( 'Address not found.', 'nearby-posts' ) );
+		return new WP_Error( 'wpgc_not_found', __( 'Address not found.', 'milepost' ) );
 	}
 
 	if ( 'OK' !== $status || ! isset( $body['results'][0]['geometry']['location'] ) ) {
-		$message = __( 'The address lookup service did not answer. Try again later.', 'nearby-posts' );
+		$message = __( 'The address lookup service did not answer. Try again later.', 'milepost' );
 
 		// Only administrators see Google's reason, such as a key restriction.
 		if ( current_user_can( 'manage_options' ) && ! empty( $body['error_message'] ) ) {

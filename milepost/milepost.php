@@ -1,34 +1,37 @@
 <?php
 /**
- * Plugin Name:       Nearby Posts
+ * Plugin Name:       Milepost - Location-Based Post Search
  * Description:       Add locations to posts and let visitors find posts near them.
- * Version:           0.5.0
+ * Version:           0.5.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
- * Text Domain:       nearby-posts
+ * Text Domain:       milepost
  *
- * @package Nearby_Posts
+ * @package Milepost
  */
 
 defined( 'ABSPATH' ) || exit;
 
-// This plugin used to be called WP Geocode and shares its function names, so
-// running both would stop the site. Wait until the old one is deactivated.
+// This plugin used to be called WP Geocode, then Nearby Posts, and shares their
+// function names, so running two would stop the site. Wait until the old one is
+// deactivated.
+$wpgc_old_names = array( 'wp-geocode/wp-geocode.php', 'nearby-posts/nearby-posts.php' );
+
 if ( defined( 'WPGC_VERSION' )
-	|| in_array( 'wp-geocode/wp-geocode.php', (array) get_option( 'active_plugins', array() ), true )
-	|| array_key_exists( 'wp-geocode/wp-geocode.php', (array) get_site_option( 'active_sitewide_plugins', array() ) ) ) {
+	|| array_intersect( $wpgc_old_names, (array) get_option( 'active_plugins', array() ) )
+	|| array_intersect( $wpgc_old_names, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) ) ) {
 	add_action(
 		'admin_notices',
 		function () {
-			echo '<div class="notice notice-error"><p>' . esc_html__( 'Nearby Posts replaces WP Geocode. Deactivate WP Geocode to switch over; your locations and settings are kept.', 'nearby-posts' ) . '</p></div>';
+			echo '<div class="notice notice-error"><p>' . esc_html__( 'Milepost replaces Nearby Posts and WP Geocode. Deactivate the earlier one to switch over; your locations and settings are kept.', 'milepost' ) . '</p></div>';
 		}
 	);
 	return;
 }
 
-define( 'WPGC_VERSION', '0.5.0' );
+define( 'WPGC_VERSION', '0.5.1' );
 define( 'WPGC_DB_VERSION', '1' );
 define( 'WPGC_FILE', __FILE__ );
 define( 'WPGC_DIR', plugin_dir_path( __FILE__ ) );

@@ -2,7 +2,7 @@
 /**
  * Radius search.
  *
- * @package Nearby_Posts
+ * @package Milepost
  */
 
 defined( 'ABSPATH' ) || exit;
